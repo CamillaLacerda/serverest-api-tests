@@ -5,6 +5,7 @@ import serverest.factory.UsuarioFactory;
 import serverest.model.Usuario;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
+import io.restassured.response.Response;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -34,11 +35,12 @@ class CadastroUsuarioTest {
         Usuario usuario = UsuarioFactory.comum();
 
         // Ação
-        idCriado = usuarios.cadastrar(usuario)
-                .then()
+        Response resposta = usuarios.cadastrar(usuario);
+        idCriado = resposta.path("_id"); // guardado antes de validar, para a limpeza sempre funcionar
+
+        resposta.then()
                 .statusCode(201)
-                .body("message", equalTo("Cadastro realizado com sucesso"))
-                .extract().path("_id");
+                .body("message", equalTo("Cadastro realizado com sucesso"));
 
         // Validação: a mensagem de sucesso não basta, o usuário precisa estar gravado
         usuarios.buscarPorId(idCriado)
