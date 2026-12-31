@@ -14,10 +14,18 @@ public final class ApiSpec {
     }
 
     public static RequestSpecification padrao() {
+        return base().build();
+    }
+
+    /** O token já vem do login com o prefixo "Bearer". */
+    public static RequestSpecification autenticada(String token) {
+        return base().addHeader("Authorization", token).build();
+    }
+
+    private static RequestSpecBuilder base() {
         return new RequestSpecBuilder()
                 .setBaseUri(BASE_URL)
                 .setContentType(ContentType.JSON)
-                .addFilter(new AllureRestAssured())
-                .build();
+                .addFilter(new AllureRestAssured());
     }
 }
