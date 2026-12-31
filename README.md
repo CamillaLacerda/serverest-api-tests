@@ -2,7 +2,7 @@
 
 [![Testes de API](https://github.com/CamillaLacerda/serverest-api-tests/actions/workflows/testes.yml/badge.svg)](https://github.com/CamillaLacerda/serverest-api-tests/actions/workflows/testes.yml)
 
-Testes automatizados da [ServeRest](https://serverest.dev), uma API REST de loja virtual criada para a prática de testes. O projeto está em construção: a [lista de cenários](docs/cenarios.md) mostra o que já está pronto e o que falta.
+Testes automatizados da [ServeRest](https://serverest.dev), uma API REST de loja virtual criada para a prática de testes. São 24 cenários de login, usuários, produtos, carrinhos e fluxo de compra, descritos na [lista de cenários](docs/cenarios.md).
 
 **[Ver o último relatório Allure](https://camillalacerda.github.io/serverest-api-tests/)**
 
@@ -44,6 +44,7 @@ Para usar outro endereço, informe `"-Dbase.url=https://serverest.dev"`. O servi
 | `client` | Como chamar cada rota da API, sem validações |
 | `model` | Dados enviados para a API |
 | `factory` | Massa de dados única para cada teste |
+| `support` | Preparação e limpeza da massa usada pelos testes |
 | `tests` | Cenários e validações |
 | `resources/schemas` | Contratos das respostas (JSON Schema) |
 
@@ -52,7 +53,3 @@ Para usar outro endereço, informe `"-Dbase.url=https://serverest.dev"`. O servi
 - **Testes independentes:** cada teste cria a própria massa e apaga o que criou, então a ordem de execução não importa.
 - **API dentro do pipeline:** o GitHub Actions inicia uma ServeRest própria, com versão fixa. Assim, uma falha indica um problema no teste ou na API, e não dados alterados por outra pessoa.
 - **Validação além do status:** o teste de cadastro também consulta o usuário criado e confere o contrato da resposta.
-
-## Uso de IA
-
-A estrutura inicial e o teste de exemplo foram criados com apoio de IA (Claude).
