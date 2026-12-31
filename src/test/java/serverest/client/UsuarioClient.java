@@ -26,6 +26,11 @@ public class UsuarioClient {
         return given().spec(ApiSpec.padrao()).pathParam("id", id).when().get(USUARIO_POR_ID);
     }
 
+    @Step("Alterar usuário {id}")
+    public Response alterar(String id, Usuario usuario) {
+        return given().spec(ApiSpec.padrao()).pathParam("id", id).body(usuario).when().put(USUARIO_POR_ID);
+    }
+
     @Step("Excluir usuário {id}")
     public Response excluir(String id) {
         return given().spec(ApiSpec.padrao()).pathParam("id", id).when().delete(USUARIO_POR_ID);
