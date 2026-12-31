@@ -59,6 +59,10 @@ jobs:
     needs: testes
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
+    # Uma publicação por vez: o GitHub Pages recusa duas ao mesmo tempo.
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write
