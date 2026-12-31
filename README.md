@@ -4,7 +4,24 @@
 
 Testes automatizados da [ServeRest](https://serverest.dev), uma API REST de loja virtual criada para a prática de testes. São 24 cenários de login, usuários, produtos, carrinhos e fluxo de compra, descritos na [lista de cenários](docs/cenarios.md).
 
-**[Ver o último relatório Allure](https://camillalacerda.github.io/serverest-api-tests/)**
+## Resultados
+
+| Grupo | Cenários | Passaram |
+|---|---|---|
+| Login | 5 | 5 |
+| Usuários | 6 | 6 |
+| Produtos | 6 | 6 |
+| Carrinhos | 6 | 6 |
+| Fluxo de compra | 1 | 1 |
+| **Total** | **24** | **24** |
+
+Resultado da [execução na `main` em 31/12/2026](https://github.com/CamillaLacerda/serverest-api-tests/actions/runs/52992322057). O relatório é publicado de novo a cada mudança na `main`: **[ver o relatório mais recente](https://camillalacerda.github.io/serverest-api-tests/)**.
+
+![Resumo do relatório Allure: 24 testes executados e 24 aprovados](docs/imagens/relatorio-resumo.png)
+
+Cada teste mostra os passos executados, com a requisição e a resposta de cada um em anexo:
+
+![Passos do teste de fluxo de compra no relatório Allure, todos aprovados](docs/imagens/relatorio-fluxo-de-compra.png)
 
 ## Tecnologias
 
