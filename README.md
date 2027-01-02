@@ -25,7 +25,7 @@ Cada teste mostra os passos executados, com a requisição e a resposta de cada 
 
 ## Tecnologias
 
-Java 21, Maven, JUnit, RestAssured, JSON Schema, Allure Report e GitHub Actions.
+Java 21, Maven, JUnit, RestAssured, Swagger (OpenAPI), JSON Schema, Allure Report e GitHub Actions.
 
 ## Como rodar
 
@@ -57,7 +57,7 @@ Para usar outro endereço, informe `"-Dbase.url=https://serverest.dev"`. O servi
 
 | Pasta | Responsabilidade |
 |---|---|
-| `config` | Configuração comum das requisições |
+| `config` | Configuração comum das requisições e validação pelo Swagger |
 | `client` | Como chamar cada rota da API, sem validações |
 | `model` | Dados enviados para a API |
 | `factory` | Massa de dados única para cada teste |
@@ -69,4 +69,5 @@ Para usar outro endereço, informe `"-Dbase.url=https://serverest.dev"`. O servi
 
 - **Testes independentes:** cada teste cria a própria massa e apaga o que criou, então a ordem de execução não importa.
 - **API dentro do pipeline:** o GitHub Actions inicia uma ServeRest própria, com versão fixa. Assim, uma falha indica um problema no teste ou na API, e não dados alterados por outra pessoa.
+- **Contrato pelo Swagger:** toda resposta é comparada com o Swagger que a própria API publica. Rota, status ou campo fora da documentação faz o teste falhar. Isso revelou [quatro divergências](docs/divergencias-swagger.md) entre a API e a documentação.
 - **Validação além do status:** o teste de cadastro também consulta o usuário criado e confere o contrato da resposta.

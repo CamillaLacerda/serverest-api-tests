@@ -3,6 +3,7 @@ package serverest.tests;
 import serverest.client.UsuarioClient;
 import serverest.factory.UsuarioFactory;
 import serverest.model.Usuario;
+import com.github.fge.jsonschema.main.JsonSchemaFactory;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.restassured.response.Response;
@@ -46,7 +47,8 @@ class CadastroUsuarioTest {
         usuarios.buscarPorId(idCriado)
                 .then()
                 .statusCode(200)
-                .body(matchesJsonSchemaInClasspath("schemas/usuario.json"))
+                .body(matchesJsonSchemaInClasspath("schemas/usuario.json")
+                        .using(JsonSchemaFactory.byDefault()))
                 .body("nome", equalTo(usuario.nome()))
                 .body("email", equalTo(usuario.email()))
                 .body("administrador", equalTo("false"));
