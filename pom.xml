@@ -20,6 +20,8 @@
         <rest-assured.version>7.0.1</rest-assured.version>
         <junit.version>6.1.3</junit.version>
         <allure.version>3.2.0</allure.version>
+        <openapi-validator.version>3.0.0</openapi-validator.version>
+        <java-json-tools.version>2.2.14</java-json-tools.version>
         <jackson.version>2.23.1</jackson.version>
         <aspectj.version>1.9.27</aspectj.version>
         <slf4j.version>2.0.20</slf4j.version>
@@ -63,6 +65,27 @@
             <groupId>io.rest-assured</groupId>
             <artifactId>json-schema-validator</artifactId>
             <version>${rest-assured.version}</version>
+            <scope>test</scope>
+            <exclusions>
+                <!-- A versão trazida por aqui é incompatível com a usada na validação do Swagger -->
+                <exclusion>
+                    <groupId>com.networknt</groupId>
+                    <artifactId>json-schema-validator</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <!-- Validador usado com os arquivos de resources/schemas -->
+        <dependency>
+            <groupId>com.github.java-json-tools</groupId>
+            <artifactId>json-schema-validator</artifactId>
+            <version>${java-json-tools.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <!-- Validação das respostas contra o Swagger da API -->
+        <dependency>
+            <groupId>com.atlassian.oai</groupId>
+            <artifactId>openapi-request-validator-restassured</artifactId>
+            <version>${openapi-validator.version}</version>
             <scope>test</scope>
         </dependency>
         <!-- Converte os records Java em JSON -->
